@@ -1,0 +1,8 @@
+gamesPlayed:25
+easyGamesWon:5
+mediumGamesWon:2
+hardGamesWon:2
+
+lastDifficulty:easy
+mines:3,7,14,15,20,33,40,42,49,56
+board:.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,2,2,2,.,.,.,1,1,1, , ,.,.,.,1, , , , ,.,.,.,1, , , , ,.,.,2,1, , , , ,.,.,1, , , , , 
