@@ -5,7 +5,7 @@ import java.sql.*;
 
 public final class InitDatabase {
 
-    public Connection conn;
+    private Connection conn;
     public final String url = "jdbc:derby:MineDB; create=true";             // Embedded database
     
     public InitDatabase() throws SQLException {
@@ -18,6 +18,9 @@ public final class InitDatabase {
         conn = DriverManager.getConnection(url);
     }
     
+    public Connection getConnection() {
+        return conn;
+    }
     
     public void createUserTable() {                                         // Create the users table
         try (Statement stmt = conn.createStatement()) {
