@@ -24,7 +24,7 @@ public final class InitDatabase {
             
             stmt.executeUpdate("""
                 CREATE TABLE Users (
-                    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                    user_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
                     username VARCHAR(50) UNIQUE,
                     games_played INT DEFAULT 0,
                     easy_games_won INT DEFAULT 0,
@@ -44,7 +44,7 @@ public final class InitDatabase {
                     mines VARCHAR(255),
                     board VARCHAR(1000),
                     difficulty VARCHAR(10),
-                    FOREIGN KEY (user_id) REFERENCES Users(id) 
+                    FOREIGN KEY (user_id) REFERENCES Users(user_id) 
                 )""");
 
         } catch (SQLException ex) {}
@@ -52,5 +52,12 @@ public final class InitDatabase {
 
     public void close() throws SQLException {                               // Method to close the database.
         conn.close();
+    }
+    
+    public void dropTables() throws SQLException {                          // Deleting all the tables (FOR TESTING & DEBUGGING)
+        try (Statement stmt = conn.createStatement()) {
+            stmt.executeUpdate("DROP TABLE MinesweeperGames");
+            stmt.executeUpdate("DROP TABLE Users");
+        }
     }
 }
