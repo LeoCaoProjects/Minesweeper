@@ -13,6 +13,11 @@ import minesweeper.core.Board;
 import minesweeper.core.Cell;
 import minesweeper.utils.Constants;
 
+import minesweeper.db.InitDatabase;
+import minesweeper.db.UserManagerDB;
+
+import java.sql.SQLException;
+
 import java.util.Scanner;
 
 public class ConsoleUI {
@@ -27,6 +32,7 @@ public class ConsoleUI {
         System.out.println("4. Goal: Reveal all non mine tiles without detonating a mine("+ Constants.MINE +").\n\n");
     }
     
+    /*
     public UserManager askAndLoadUser() {                   // Ask for user to 'sign in'
         
         System.out.print("Enter your username: ");          // Ask for username
@@ -44,8 +50,25 @@ public class ConsoleUI {
 
         return user;
     }
+    */
     
-    public void displayUserStats(UserManager userManager) { // Used to display the main menu, and the user stats
+    // New askAndLoadUser class for the database:
+    public UserManagerDB askAndLoadUser(InitDatabase db) throws SQLException {
+        System.out.print("Enter your username: ");          // Ask for username
+        String username = scanner.nextLine().trim();
+
+        if (!db.userExists(username)) {                     // Check if the user exists in DB
+            db.createUser(username);                        // Create user if they do not exist
+            System.out.println("Created new user: " + username);
+            System.out.println("Welcome to Minesweeper " + username + "!");
+        } else {
+            System.out.println("Welcome back, " + username + "!");
+        }
+
+        return new UserManagerDB(username, db);              // Load user stats and board
+    }
+    
+    public void displayUserStats(UserManagerDB userManager) {// Used to display the main menu, and the user stats
         System.out.println("\n\n\n======= Minesweeper Main Menu =======");
         System.out.println("Games Played: " + userManager.gamesPlayed);
         System.out.println("Easy Wins: " + userManager.winsByDifficulty.get("easy"));

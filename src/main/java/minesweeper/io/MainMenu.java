@@ -11,13 +11,16 @@ package minesweeper.io;
 
 import minesweeper.Game;
 import minesweeper.core.Board;
+import minesweeper.db.UserManagerDB;
+
+import java.sql.SQLException;
 
 public class MainMenu {
 
     private final ConsoleUI ui;                             // Handles user interaction (input/output in console).
-    private final UserManager userManager;                  // Manages user data and saves/loads progress.
+    private final UserManagerDB userManager;                // Manages user data and saves/loads progress.
 
-    public MainMenu(UserManager userManager) {              // Defualt constructor to set up user manager
+    public MainMenu(UserManagerDB userManager) {            // Defualt constructor to set up user manager
         this.userManager = userManager;
         this.ui = new ConsoleUI();
     }
@@ -55,13 +58,16 @@ public class MainMenu {
                 // Create a new board for the user to save
                 currentBoard = new Board(currentBoard.getDifficulty());
             }
-
-            if (game.hitMine == false) {
-                userManager.saveUser(game.board);           // Save the game whenever the user exits mid game
-            } else {                                        // If the user hits a mine, create a new board, and update stats
-                userManager.incrementGamesPlayed();
-                currentBoard = new Board(currentBoard.getDifficulty());
-                userManager.saveUser(currentBoard);         // Save the new empty board
+            try {
+                if (game.hitMine == false) {
+                    userManager.saveUser(game.board);       // Save the game whenever the user exits mid game
+                } else {                                    // If the user hits a mine, create a new board, and update stats
+                    userManager.incrementGamesPlayed();
+                    currentBoard = new Board(currentBoard.getDifficulty());
+                    userManager.saveUser(currentBoard);     // Save the new empty board
+                }
+            } catch (SQLException e) { 
+                System.out.println("Error saving/loading user data: " + e.getMessage());
             }
             
             running = ui.promptReturnToMenu();              // Ask if the user wants to play again or exit
