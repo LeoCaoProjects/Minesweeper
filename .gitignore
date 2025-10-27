@@ -11,4 +11,10 @@ dist/
 nbdist/
 .nb-gradle/
 
+# Ignore MineDB database files
+MineDB/
+*.dat
+*.log
+*.lck
+
 # End of https://www.toptal.com/developers/gitignore/api/netbeans
