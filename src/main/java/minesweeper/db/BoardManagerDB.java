@@ -1,4 +1,13 @@
 
+/*
+This class handles saving and loading Minesweeper boards to files.
+  - Saves the board state, including cell types and flags
+  - Loads saved boards, reconstructing cells, mines, and adjacency counts
+  - Tracks difficulty and associates boards with a specific username
+  
+  - This class is identical to the original BoardIO class, but now with a database
+*/
+
 package minesweeper.db;
 
 import minesweeper.core.Board;                                      // Similar methods to the original BoardIO class, but with Derby DB
@@ -66,7 +75,7 @@ public class BoardManagerDB {
         }
     }
     
-    public Board loadBoard(int userId) throws SQLException {        // This method is used to load users board data from the DB
+    public Board loadBoard() throws SQLException {                  // This method is used to load users board data from the DB
         try (PreparedStatement ps = conn.prepareStatement(
                 "SELECT mines, board, difficulty FROM MinesweeperGames WHERE user_id = ?")) {
 
@@ -94,11 +103,11 @@ public class BoardManagerDB {
                 // place mines onto the board according to the data (convert back to r,c)
                 for (String idxStr : minePositions) {
                     try {
-                        int idx = Integer.parseInt(idxStr);     // Convert the string to an integer.
-                        int rr = idx / board.getCols();         // Get the correct r, c of the cell
+                        int idx = Integer.parseInt(idxStr);         // Convert the string to an integer.
+                        int rr = idx / board.getCols();             // Get the correct r, c of the cell
                         int cc = idx % board.getCols();
 
-                        board.setCellToMine(rr, cc);            // Set the cell to a mine
+                        board.setCellToMine(rr, cc);                // Set the cell to a mine
 
                     } catch (NumberFormatException e) {}
                 }
@@ -111,16 +120,16 @@ public class BoardManagerDB {
                 // recompute adjacency numbers
                 board.calculateAdjacencies();
                 
-                int index = 0;                                  // Place all the board data from the file onto the board
+                int index = 0;                                      // Place all the board data from the file onto the board
             
-                for (int r = 0; r < board.getRows(); r++) {     // Go through every cell of the board   
+                for (int r = 0; r < board.getRows(); r++) {         // Go through every cell of the board   
                     for (int c = 0; c < board.getCols(); c++) {
 
                         // Go trhough each element in the data file
                         String value = boardPositions.get(index ++).trim();
                         Cell cell = board.getCell(r, c);
 
-                        switch (value) {                        // Update the board calles according to the file data
+                        switch (value) {                            // Update the board calles according to the file data
                             case Constants.HIDDEN: cell.setRevealed(false); break;
                             case Constants.FLAG: cell.setFlagged(true); cell.setRevealed(false); break;
                             case Constants.MINE: cell.setRevealed(true); break;

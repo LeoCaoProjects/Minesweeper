@@ -16,7 +16,7 @@ public class TestLoadBoardDBConsole {
 
             BoardManagerDB boardDB = new BoardManagerDB(db.getConnection(), leoUserId);
 
-            Board board = boardDB.loadBoard(leoUserId);
+            Board board = boardDB.loadBoard();
 
             ConsoleUI ui = new ConsoleUI();
 

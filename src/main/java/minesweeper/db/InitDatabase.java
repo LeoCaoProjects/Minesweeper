@@ -52,6 +52,24 @@ public final class InitDatabase {
 
         } catch (SQLException ex) {}
     }
+    
+    public boolean userExists(String username) throws SQLException {        // Check if the user exists in the Users table
+        String sql = "SELECT 1 FROM Users WHERE username = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, username);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();                                           // if a row exists, user exists
+            }
+        }
+    }
+    
+    public void createUser(String username) throws SQLException {           // Creates a new user in the database
+        String sql = "INSERT INTO Users (username) VALUES (?)";     
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, username);
+            ps.executeUpdate();
+        }
+    }
 
     public void close() throws SQLException {                               // Method to close the database.
         conn.close();

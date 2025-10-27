@@ -1,6 +1,6 @@
 ----------------------------------------------------------------
-Mon Oct 27 21:28:07 NZDT 2025:
-Booting Derby version The Apache Software Foundation - Apache Derby - 10.15.2.0 - (1873585): instance a816c00e-019a-24c8-2432-00000eeacf28 
+Mon Oct 27 22:09:46 NZDT 2025:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.15.2.0 - (1873585): instance a816c00e-019a-24ee-4643-00000ee3c6f8 
 on database directory C:\Users\leoca\OneDrive\Documents\NetBeansProjects\Minesweeper\MineDB with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@70dea4e 
 Loaded from file:/C:/Users/leoca/.m2/repository/org/apache/derby/derby/10.15.2.0/derby-10.15.2.0.jar
 java.vendor=Oracle Corporation
