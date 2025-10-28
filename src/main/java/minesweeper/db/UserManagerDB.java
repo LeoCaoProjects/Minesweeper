@@ -84,6 +84,7 @@ public class UserManagerDB {
     public void incrementGamesWon(String difficulty) {
         winsByDifficulty.put(difficulty, winsByDifficulty.getOrDefault(difficulty, 0) + 1);
     }
+    public String getUsername() { return username; };
 
     private int getUserId(String username) throws SQLException {    // Get the users ID from the database.
         String sql = "SELECT user_id FROM Users WHERE username = ?";

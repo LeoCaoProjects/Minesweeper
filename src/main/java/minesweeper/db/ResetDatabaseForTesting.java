@@ -7,7 +7,7 @@ package minesweeper.db;
 
 import java.sql.*;
 
-public class ResetDatabaseTest {
+public class ResetDatabaseForTesting {
 
     public static void main(String[] args) {
         try {
@@ -25,7 +25,7 @@ public class ResetDatabaseTest {
                     Statement.RETURN_GENERATED_KEYS
             );
             
-            psUser.setString(1, "Leo");
+            psUser.setString(1, "leo");
             psUser.setInt(2, 25);
             psUser.setInt(3, 5);
             psUser.setInt(4, 2);

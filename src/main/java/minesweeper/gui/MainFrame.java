@@ -3,17 +3,22 @@ package minesweeper.gui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
+import minesweeper.controller.*;
+import minesweeper.db.InitDatabase;
+import minesweeper.db.UserManagerDB;
 
-public class MainFrame extends JFrame {
+public final class MainFrame extends JFrame {
     
     private final CardLayout cardLayout;                                // Used to switch between panels
     private final JPanel mainPanel;                                     // Main container that holds all the screens
     private final Map<String, Screen> screens;                          // Stores all the screens
     private String currentScreen = null;                                // This is the current panel on the screen
+    private UserManagerDB currentUser;  
     
-    public MainFrame() {
+    public MainFrame() throws SQLException {
         
         setTitle("Minesweeper");                                        // Set up the Jframe
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -22,10 +27,19 @@ public class MainFrame extends JFrame {
 
         cardLayout = new CardLayout();                                  // Set up to handle screen switching
         mainPanel = new JPanel(cardLayout);                             // Create the main container, and assign the card layout
-        
         screens = new HashMap<>();                                      // Map of all the screens
-
         add(mainPanel);                                                 // Add the main container to the Jframe
+        
+        ScreenController screenController = new ScreenController(this); // Create controller for screen switching   
+        
+        InitDatabase db = new InitDatabase();                           // Initialise the database
+        
+        SignInPanel signInPanel = new SignInPanel(db, screenController);// Initialise the sign in page
+        signInPanel.initialise();
+        addScreen("SignIn", signInPanel);
+        
+        showScreen("SignIn");                                           // Show SignInPanel immediately
+        
         setVisible(true);
     }
     
@@ -51,5 +65,6 @@ public class MainFrame extends JFrame {
     }
     
     public String getCurrentScreen() {return currentScreen;}
+    public void setCurrentUser(UserManagerDB user) { this.currentUser = user; }
 }
 
