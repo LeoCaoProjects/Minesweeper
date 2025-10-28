@@ -7,7 +7,7 @@ package minesweeper.db;
 
 import java.sql.*;
 
-public class ResetDatabase {
+public class ResetDatabaseTest {
 
     public static void main(String[] args) {
         try {

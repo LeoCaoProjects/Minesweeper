@@ -1,8 +1,0 @@
-gamesPlayed:0
-easyGamesWon:0
-mediumGamesWon:0
-hardGamesWon:0
-
-lastDifficulty:easy
-mines:7,8,23,25,30,32,33,48,49,61
-board:.,1, , , , ,1,.,.,1, , , , ,2,.,.,2,1, , ,1,2,.,.,.,2, , ,1,.,.,.,.,2, , ,1,1,1,.,.,2, , , , , ,.,.,1, ,1,1,1, ,.,.,1, ,1,.,1, 
