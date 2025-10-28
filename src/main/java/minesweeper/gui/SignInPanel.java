@@ -7,10 +7,11 @@ import java.sql.SQLException;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
-
 import minesweeper.db.InitDatabase;
 import minesweeper.db.UserManagerDB;
 import minesweeper.controller.ScreenController;
+import minesweeper.utils.UIThemes;
+import minesweeper.utils.UIConstants;
 
 public class SignInPanel extends JPanel implements Screen {
     
@@ -27,63 +28,84 @@ public class SignInPanel extends JPanel implements Screen {
     }
 
     @Override
-    public void initialise() {                                  // Set up all components, only called once when screen added to Mframe
+    public void initialise() {            // Set up all components, only called once when screen added to Mframe
         
+        setBackground(UIConstants.BACKGROUND);
         setLayout(new GridBagLayout());                         // More flexible grid layout for components
         GridBagConstraints gbc = new GridBagConstraints();      // Contraints for components using the gbl
-        gbc.insets = new Insets(10, 10, 10, 10);                // Spacing around components.
+        gbc.insets = new Insets(15, 15, 15, 15);
         gbc.gridx = 0;
         gbc.gridy = 0;
-
-        add(new JLabel("Welcome to Minesweeper!"), gbc);        // Title page layout ---
-
+        gbc.anchor = GridBagConstraints.CENTER;
+        
+        JLabel titleLabel = new JLabel("Welcome to Minesweeper!");
+        titleLabel.setFont(UIThemes.TITLE_FONT);
+        titleLabel.setForeground(UIConstants.TITLE);
+        add(titleLabel, gbc);
         gbc.gridy++;
-        add(new JLabel("Username:"), gbc);
 
-        gbc.gridy++;
-        usernameField = new JTextField(15);
-        add(usernameField, gbc);
-
-        gbc.gridy++;                                            // Sign in button
-        signInButton = new JButton("Sign In");  
-        add(signInButton, gbc);
-
-        gbc.gridy++;                                            // Message label for error or status messages.
-        messageLabel = new JLabel(" ");                         // Initialy set blank
-        messageLabel.setForeground(Color.RED);
-        add(messageLabel, gbc);
-        
-        
-        signInButton.addActionListener(e -> handleSignIn());    // Add a listener to the sign in button;
-        
-        // Listener for whenever the text inside the field gets edited.
+        usernameField = new JTextField(20);                     // Username entry field
+        UIThemes.styleTextField(usernameField);
         usernameField.getDocument().addDocumentListener(new DocumentListener() {
             public void insertUpdate(DocumentEvent e) { checkUsernameExists(); }
             public void removeUpdate(DocumentEvent e) { checkUsernameExists(); }
             public void changedUpdate(DocumentEvent e) { checkUsernameExists(); }
         });
+
+        // Listner to see if the user is currently in the entry
+        usernameField.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override                                           // If inside the entry, clear the entry
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (usernameField.getText().equals(UIThemes.ENTRY_PLACEHOLDER)) {
+                    usernameField.setText("");
+                    usernameField.setForeground(Color.BLACK);
+                }
+            }
+            @Override                                           // If outside the entry, and it is blank, put a placeholder.
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (usernameField.getText().isEmpty()) {
+                    usernameField.setText(UIThemes.ENTRY_PLACEHOLDER);
+                    usernameField.setForeground(UIConstants.PLACEHOLDER);
+                }
+            }
+        });
+        add(usernameField, gbc);
+        gbc.gridy++;
+
+        signInButton = new JButton("Sign In");                  // Sign in button
+        UIThemes.styleButton(signInButton);
+        signInButton.addActionListener(e -> handleSignIn());
+        add(signInButton, gbc);
+        gbc.gridy++;
+
+        messageLabel = new JLabel(" ");                         // Message label
+        UIThemes.styleMessageLabel(messageLabel);
+        add(messageLabel, gbc);
+
+        this.setFocusable(true);                                // Set the focus (curser) on the panel
+        this.requestFocusInWindow();                            // Request focus on the panel itself
     }
     
-    
+ 
     private void checkUsernameExists() {                        // Checks if the entered username already exists in the database
         
         String username = usernameField.getText().trim().toLowerCase();
 
-        if (username.isEmpty()) {                               // Remove the text if nothing in entry
-            messageLabel.setText(" ");
+        if (username.isEmpty() || username.equals(UIThemes.ENTRY_PLACEHOLDER.trim().toLowerCase())) {                               
+            messageLabel.setText(" ");                          // Remove the text if nothing in entry
             return;
         }
 
         try {
             if (db.userExists(username)) {                      // Check if the user exists in the database
-                messageLabel.setForeground(new Color(0, 128, 0));
-                messageLabel.setText("User already exists — sign in to continue.");
+                messageLabel.setForeground(UIConstants.SUCCESS);
+                messageLabel.setText("User already exists — sign in to continue with this user.");
             } else {
-                messageLabel.setForeground(Color.GRAY);
-                messageLabel.setText("New user — this name will be created.");
+                messageLabel.setForeground(UIConstants.INFO);
+                messageLabel.setText("New user — this user will be created.");
             }
         } catch (SQLException ex) {                             // If there is an error with the database.
-            messageLabel.setForeground(Color.RED);
+            messageLabel.setForeground(UIConstants.ERROR);
             messageLabel.setText("Database error: " + ex.getMessage());
         }
     }
@@ -92,8 +114,8 @@ public class SignInPanel extends JPanel implements Screen {
         
         String username = usernameField.getText().trim().toLowerCase();
 
-        if (username.isEmpty()) {                               // Error if the entry is empty
-            messageLabel.setForeground(Color.RED);
+        if (username.isEmpty() || username.equals(UIThemes.ENTRY_PLACEHOLDER.trim().toLowerCase())) {
+            messageLabel.setForeground(UIConstants.ERROR);      // Error if the entry is empty
             messageLabel.setText("Please enter a username!");
             return;
         }
@@ -101,10 +123,10 @@ public class SignInPanel extends JPanel implements Screen {
         try {
             if (!db.userExists(username)) {                     // Check if the user exists in the database
                 db.createUser(username);                        // If they do not exist, create the new user
-                messageLabel.setForeground(Color.GRAY);
+                messageLabel.setForeground(UIConstants.INFO);
                 messageLabel.setText("Created new user: " + username);
             } else {                                            // Otherwise continue with the saved user
-                messageLabel.setForeground(new Color(0, 128, 0));
+                messageLabel.setForeground(UIConstants.SUCCESS);
                 messageLabel.setText("Welcome back, " + username + "!");
             }
 
@@ -115,15 +137,20 @@ public class SignInPanel extends JPanel implements Screen {
 
         } catch (SQLException ex) {
             ex.printStackTrace();
-            messageLabel.setForeground(Color.RED);
+            messageLabel.setForeground(UIConstants.ERROR);
             messageLabel.setText("Database error: " + ex.getMessage());
         }
     }
     
     @Override
-    public void onShow() {
-        usernameField.setText("");
-        messageLabel.setText(" ");
+    public void onShow() {                                      // Method runs when the screen is switched to this panel
+        usernameField.setText("");                              // Reset all the fields and labels
+        messageLabel.setText(" ");      
+        
+        if (usernameField.getText().isEmpty()) {                // Fill in the placeholders.
+            usernameField.setText(UIThemes.ENTRY_PLACEHOLDER);
+            usernameField.setForeground(Color.GRAY);
+        }
     }
     
     @Override
