@@ -3,18 +3,20 @@ package minesweeper.gui;
 
 import javax.swing.*;
 import java.awt.*;
+
+import minesweeper.db.InitDatabase;
+import minesweeper.db.UserManagerDB;
+import minesweeper.controller.ScreenController;
+
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
-import minesweeper.controller.*;
-import minesweeper.db.InitDatabase;
-import minesweeper.db.UserManagerDB;
 
 public final class MainFrame extends JFrame {
     
     private final CardLayout cardLayout;                                // Used to switch between panels
     private final JPanel mainPanel;                                     // Main container that holds all the screens
-    private final Map<String, Screen> screens;                          // Stores all the screens
+    private final Map<String, Screen> screens = new HashMap<>();        // Stores all the screens
     private String currentScreen = null;                                // This is the current panel on the screen
     private UserManagerDB currentUser;  
     
@@ -27,16 +29,13 @@ public final class MainFrame extends JFrame {
 
         cardLayout = new CardLayout();                                  // Set up to handle screen switching
         mainPanel = new JPanel(cardLayout);                             // Create the main container, and assign the card layout
-        screens = new HashMap<>();                                      // Map of all the screens
         add(mainPanel);                                                 // Add the main container to the Jframe
-        
-        ScreenController screenController = new ScreenController(this); // Create controller for screen switching   
         
         InitDatabase db = new InitDatabase();                           // Initialise the database
         
-        SignInPanel signInPanel = new SignInPanel(db, screenController);// Initialise the sign in page
-        signInPanel.initialise();
-        addScreen("SignIn", signInPanel);
+        // Initialize the ScreenController, which will register all screens
+        // This controller is used for the screen siwtching and restigering screens
+        ScreenController screenController = new ScreenController(this, db);
         
         showScreen("SignIn");                                           // Show SignInPanel immediately
         
