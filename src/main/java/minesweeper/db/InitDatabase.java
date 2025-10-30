@@ -2,6 +2,8 @@
 package minesweeper.db;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public final class InitDatabase {
 
@@ -69,6 +71,26 @@ public final class InitDatabase {
             ps.setString(1, username);
             ps.executeUpdate();
         }
+    }
+    
+    public List<UserManagerDB> getAllUsers() throws SQLException {          // Returns a list of all the users in the DB
+        List<UserManagerDB> users = new ArrayList<>();
+        String sql = "SELECT username FROM Users";
+
+        try (Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+
+            while (rs.next()) {
+                String username = rs.getString("username");
+                
+                try {                                                       // For each user, create a UserManagerDB instance
+                    UserManagerDB user = new UserManagerDB(username, this);
+                    users.add(user);
+                } catch (SQLException e) {}
+            }
+        }
+
+        return users;
     }
 
     public void close() throws SQLException {                               // Method to close the database.

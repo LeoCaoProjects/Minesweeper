@@ -3,14 +3,15 @@ package minesweeper.gui;
 
 import javax.swing.*;
 import java.awt.*;
-
-import minesweeper.db.InitDatabase;
-import minesweeper.db.UserManagerDB;
-import minesweeper.controller.ScreenController;
-
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
+
+import minesweeper.db.InitDatabase;
+import minesweeper.db.UserManagerDB;
+import minesweeper.controller.MainMenuListener;
+import minesweeper.controller.SignInListener;
+
 
 public final class MainFrame extends JFrame {
     
@@ -18,33 +19,42 @@ public final class MainFrame extends JFrame {
     private final JPanel mainPanel;                                     // Main container that holds all the screens
     private final Map<String, Screen> screens = new HashMap<>();        // Stores all the screens
     private String currentScreen = null;                                // This is the current panel on the screen
-    private UserManagerDB currentUser;  
+    private final InitDatabase db;                                      // The database that we initialised
     
     public MainFrame() throws SQLException {
         
         setTitle("Minesweeper");                                        // Set up the Jframe
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(800, 600);
+        setSize(1100, 700);
         setLocationRelativeTo(null);                                    // Center the window
 
         cardLayout = new CardLayout();                                  // Set up to handle screen switching
         mainPanel = new JPanel(cardLayout);                             // Create the main container, and assign the card layout
         add(mainPanel);                                                 // Add the main container to the Jframe
         
-        InitDatabase db = new InitDatabase();                           // Initialise the database
+        db = new InitDatabase();                                        // Initialise the database
+
+        // Create listeners
+        SignInListener signInListener = new SignInListener(this);
+        MainMenuListener mainMenuListener = new MainMenuListener(this);
         
-        // Initialize the ScreenController, which will register all screens
-        // This controller is used for the screen siwtching and restigering screens
-        ScreenController screenController = new ScreenController(this, db);
+        // Create screens
+        SignInPanel signInPanel = new SignInPanel(db, signInListener); 
+        MainMenuPanel mainMenuPanel = new MainMenuPanel(db, mainMenuListener);
+        
+        // Add the screens
+        addScreen("SignIn", signInPanel);
+        addScreen("MainMenu", mainMenuPanel);
         
         showScreen("SignIn");                                           // Show SignInPanel immediately
         
-        setVisible(true);
+        setVisible(true);                                               // Displayt he main frame
     }
     
     public void addScreen(String name, Screen screen) {                 // Flexible adding of screens to the Jframe
         screens.put(name, screen);                                      // Add the screen to the colelction
         mainPanel.add((JPanel) screen, name);                           // Add the screen to the card layout panel
+        screen.initialise();
     }
     
     public void showScreen(String name) {                               // Method used to switch to the selected screen
@@ -63,7 +73,6 @@ public final class MainFrame extends JFrame {
         currentScreen = name;                                           // Update the current screen
     }
     
-    public String getCurrentScreen() {return currentScreen;}
-    public void setCurrentUser(UserManagerDB user) { this.currentUser = user; }
+    public Screen getScreen(String name) { return screens.get(name); }
 }
 

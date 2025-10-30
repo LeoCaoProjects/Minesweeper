@@ -1,17 +1,20 @@
 
-package minesweeper.utils;
+package minesweeper.themes;
 
 import javax.swing.*;
 import java.awt.*;
+import minesweeper.utils.FontLoader;
+import minesweeper.utils.UIConstants;
 
-public class UIThemes {                     // This class is in charge of all the component themes
+public class GeneralTheme {                     // This class is in charge of all the component themes
 
     // Fonts for all of the components
     public static final Font TITLE_FONT = FontLoader.loadFont("/fonts/Fredoka-Regular.ttf", UIConstants.DEFAULT_TITLE_SIZE).deriveFont(Font.BOLD, UIConstants.DEFAULT_TITLE_SIZE);
     public static final Font INPUT_FONT = FontLoader.loadFont("/fonts/Fredoka-Regular.ttf", UIConstants.DEFAULT_INPUT_SIZE);
     public static final Font BUTTON_FONT = FontLoader.loadFont("/fonts/Fredoka-Regular.ttf", UIConstants.DEFAULT_BUTTON_SIZE);
     public static final Font MESSAGE_FONT = FontLoader.loadFont("/fonts/Fredoka-Regular.ttf", UIConstants.DEFAULT_MESSAGE_SIZE);
-
+    public static final Font SUBTITLE_FONT = FontLoader.loadFont("/fonts/Fredoka-Regular.ttf", UIConstants.DEFAULT_MESSAGE_SIZE);
+    
     public static final String ENTRY_PLACEHOLDER = "Enter your username";
 
     public static void styleButton(JButton button) {                        // Style for the buttons

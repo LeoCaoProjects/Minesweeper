@@ -9,22 +9,22 @@ import javax.swing.event.DocumentListener;
 
 import minesweeper.db.InitDatabase;
 import minesweeper.db.UserManagerDB;
-import minesweeper.controller.ScreenController;
-import minesweeper.utils.UIThemes;
+import minesweeper.themes.GeneralTheme;
 import minesweeper.utils.UIConstants;
+import minesweeper.controller.SignInListener;
 
 public class SignInPanel extends JPanel implements Screen {
     
     private final InitDatabase db;                              // Connection to the database
-    private final ScreenController controller;                  // Class which switches screens
+    private final SignInListener listener;
     
     private JTextField usernameField;                           // Swing components.
     private JButton signInButton;   
     private JLabel messageLabel;
 
-    public SignInPanel(InitDatabase db, ScreenController controller) {
+    public SignInPanel(InitDatabase db, SignInListener listener) {
         this.db = db;
-        this.controller = controller;
+        this.listener = listener;
     }
 
     @Override
@@ -39,13 +39,13 @@ public class SignInPanel extends JPanel implements Screen {
         gbc.anchor = GridBagConstraints.CENTER;
         
         JLabel titleLabel = new JLabel("Welcome to Minesweeper!");
-        titleLabel.setFont(UIThemes.TITLE_FONT);
+        titleLabel.setFont(GeneralTheme.TITLE_FONT);
         titleLabel.setForeground(UIConstants.TITLE);
         add(titleLabel, gbc);
         gbc.gridy++;
 
         usernameField = new JTextField(20);                     // Username entry field
-        UIThemes.styleTextField(usernameField);
+        GeneralTheme.styleTextField(usernameField);
         usernameField.getDocument().addDocumentListener(new DocumentListener() {
             public void insertUpdate(DocumentEvent e) { checkUsernameExists(); }
             public void removeUpdate(DocumentEvent e) { checkUsernameExists(); }
@@ -56,7 +56,7 @@ public class SignInPanel extends JPanel implements Screen {
         usernameField.addFocusListener(new java.awt.event.FocusAdapter() {
             @Override                                           // If inside the entry, clear the entry
             public void focusGained(java.awt.event.FocusEvent e) {
-                if (usernameField.getText().equals(UIThemes.ENTRY_PLACEHOLDER)) {
+                if (usernameField.getText().equals(GeneralTheme.ENTRY_PLACEHOLDER)) {
                     usernameField.setText("");
                     usernameField.setForeground(Color.BLACK);
                 }
@@ -64,7 +64,7 @@ public class SignInPanel extends JPanel implements Screen {
             @Override                                           // If outside the entry, and it is blank, put a placeholder.
             public void focusLost(java.awt.event.FocusEvent e) {
                 if (usernameField.getText().isEmpty()) {
-                    usernameField.setText(UIThemes.ENTRY_PLACEHOLDER);
+                    usernameField.setText(GeneralTheme.ENTRY_PLACEHOLDER);
                     usernameField.setForeground(UIConstants.PLACEHOLDER);
                 }
             }
@@ -73,13 +73,13 @@ public class SignInPanel extends JPanel implements Screen {
         gbc.gridy++;
 
         signInButton = new JButton("Sign In");                  // Sign in button
-        UIThemes.styleButton(signInButton);
+        GeneralTheme.styleButton(signInButton);
         signInButton.addActionListener(e -> handleSignIn());
         add(signInButton, gbc);
         gbc.gridy++;
 
         messageLabel = new JLabel(" ");                         // Message label
-        UIThemes.styleMessageLabel(messageLabel);
+        GeneralTheme.styleMessageLabel(messageLabel);
         add(messageLabel, gbc);
 
         this.setFocusable(true);                                // Set the focus (curser) on the panel
@@ -91,7 +91,7 @@ public class SignInPanel extends JPanel implements Screen {
         
         String username = usernameField.getText().trim().toLowerCase();
 
-        if (username.isEmpty() || username.equals(UIThemes.ENTRY_PLACEHOLDER.trim().toLowerCase())) {                               
+        if (username.isEmpty() || username.equals(GeneralTheme.ENTRY_PLACEHOLDER.trim().toLowerCase())) {                               
             messageLabel.setText(" ");                          // Remove the text if nothing in entry
             return;
         }
@@ -114,7 +114,7 @@ public class SignInPanel extends JPanel implements Screen {
         
         String username = usernameField.getText().trim().toLowerCase();
 
-        if (username.isEmpty() || username.equals(UIThemes.ENTRY_PLACEHOLDER.trim().toLowerCase())) {
+        if (username.isEmpty() || username.equals(GeneralTheme.ENTRY_PLACEHOLDER.trim().toLowerCase())) {
             messageLabel.setForeground(UIConstants.ERROR);      // Error if the entry is empty
             messageLabel.setText("Please enter a username!");
             return;
@@ -133,7 +133,7 @@ public class SignInPanel extends JPanel implements Screen {
             // Create the user manager object
             UserManagerDB userManager = new UserManagerDB(username, db);
             
-            controller.onSignIn(userManager);                   // Notify the main frame and controller
+            listener.onSignIn(userManager);                     // Notify the main frame and controller
 
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -148,7 +148,7 @@ public class SignInPanel extends JPanel implements Screen {
         messageLabel.setText(" ");      
         
         if (usernameField.getText().isEmpty()) {                // Fill in the placeholders.
-            usernameField.setText(UIThemes.ENTRY_PLACEHOLDER);
+            usernameField.setText(GeneralTheme.ENTRY_PLACEHOLDER);
             usernameField.setForeground(Color.GRAY);
         }
     }

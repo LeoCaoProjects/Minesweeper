@@ -83,7 +83,6 @@ public class BoardManagerDB {
 
             try (ResultSet rs = ps.executeQuery()) {                // Execute the query and get the results
                 if (!rs.next()) {                                   // If there is no saved game found for this user
-                    System.out.println("No saved board found for user ID: " + userId);
                     return null;
                 }
 
@@ -96,8 +95,7 @@ public class BoardManagerDB {
                 
                 // Check if the saved board size matches the current board size
                 if (boardPositions.size() != board.getRows() * board.getCols()) {
-                    System.out.println("Saved board size doesn't match current settings. Generating a new board.");
-                    return board;                                   // return fresh board
+                    return null;                                    // return empty board
                 }
 
                 // place mines onto the board according to the data (convert back to r,c)
@@ -137,8 +135,6 @@ public class BoardManagerDB {
                         }
                     }
                 }
-
-                System.out.println("Loaded board for user ID: " + userId);
                 
                 return board;
             }

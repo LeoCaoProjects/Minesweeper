@@ -96,8 +96,20 @@ public class UserManagerDB {
         }   
         return -1;                                                  // Return -1 if the user is not found
     }
+    
+    public int getGamesPlayed() { return gamesPlayed; }
+    public int getWins(String difficulty) { 
+        switch (difficulty) {
+            case "easy":   return winsByDifficulty.get("easy");
+            case "medium": return winsByDifficulty.get("medium");
+            case "hard":   return winsByDifficulty.get("hard");
+            default:       return -1;
+        }
+    }
+    
+    public Board getBoard() { return board; }
+    public void setBoard(Board board) { this.board = board; }
 }
-
 
 
 
