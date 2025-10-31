@@ -1,3 +1,12 @@
+
+/*
+This class handles user interactions with the Minesweeper board.
+  - Listens for cell reveal and flag actions
+  - Checks win and loss conditions after each cell interaction
+  - Updates the GUI, refreshing cell displays and showing messages
+  - Uses the UserManagerDB to update player statistics and save load boards
+*/
+
 package minesweeper.controller;
 
 import java.sql.SQLException;

@@ -1,4 +1,12 @@
 
+/*
+This class is the GUI of the Minesweeper board itself.
+  - Displays the minesweeper board
+  - Displays all the cells as buttons
+  - Handles mouse interactions
+*/
+
+
 package minesweeper.gui;
 
 import javax.swing.*;

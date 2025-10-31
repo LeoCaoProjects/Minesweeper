@@ -1,4 +1,8 @@
 
+/*
+This interface represents a screen.
+*/
+
 package minesweeper.gui;
 
 public interface Screen {

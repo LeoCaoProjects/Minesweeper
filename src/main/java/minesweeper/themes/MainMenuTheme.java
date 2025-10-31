@@ -1,4 +1,10 @@
 
+/* 
+This class is theming and styling for the Minesweeper main menu screen.
+ - Styled card panels, stat panels and JTable components.
+ - Difficulty selection dialog
+*/
+
 package minesweeper.themes;
 
 import javax.swing.*;

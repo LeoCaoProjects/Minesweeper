@@ -1,4 +1,10 @@
 
+/* 
+Defines all the UI constants for Minesweeper.
+ - Universal colours for all components
+ - Default font sizes for components
+*/
+
 package minesweeper.utils;
 
 import java.awt.*;

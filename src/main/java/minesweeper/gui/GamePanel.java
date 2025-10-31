@@ -1,4 +1,11 @@
 
+/*
+This class is the GUI for the Minesweeper game screen.
+  - Displays the game board, with other buttons and labels
+  - Tracks the current user and their game state
+  - Handles board setup and updates
+*/
+
 package minesweeper.gui;
 
 import javax.swing.*;

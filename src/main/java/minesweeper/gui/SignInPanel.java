@@ -1,4 +1,11 @@
 
+/* 
+This class is the sign in screen. 
+ - Asks users to enter thier username
+ - Checks the database to see if the user exists or needs to be created.
+ - Allows the user to sign into the game
+*/
+
 package minesweeper.gui;
 
 import javax.swing.*;

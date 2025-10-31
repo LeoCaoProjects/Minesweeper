@@ -1,4 +1,13 @@
 
+/*
+This class is the main JFrame container for all the screens.
+  - Manages all game screens using a CardLayout
+  - Allows switching between screens
+  - Holds references to all listeners
+  - Initializes the embedded database
+  - Handles window closing
+*/
+
 package minesweeper.gui;
 
 import javax.swing.*;

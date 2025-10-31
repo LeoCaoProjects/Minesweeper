@@ -1,6 +1,6 @@
 
 /*
-    THIS CLASS IS ONLY FOR DEBUGGING!!!
+    THIS CLASS IS ONLY FOR DEBUGGING!!! resets the entire database data
 */
 
 package minesweeper.db;

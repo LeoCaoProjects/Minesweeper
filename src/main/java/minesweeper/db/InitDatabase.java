@@ -1,4 +1,12 @@
 
+/*
+This class handles the initialisation and basic management of the Minesweeper database.
+  - Establishes a connection to an embedded Derby database
+  - Creates the tables for users and saved games
+  - Methods to check for existing users and create new users
+*/
+
+
 package minesweeper.db;
 
 import java.sql.*;

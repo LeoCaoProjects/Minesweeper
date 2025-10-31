@@ -1,4 +1,10 @@
 
+/* 
+This class makes a universale theming for the project
+ - Consistent fonts for all buttons, and labels
+ - Helper methods to style Swing components:
+*/
+
 package minesweeper.themes;
 
 import javax.swing.*;

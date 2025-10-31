@@ -1,4 +1,10 @@
 
+/*
+This class is the main menu screen.
+  - Displays user profile information, statistics, and leaderboard
+  - Has buttons for starting games and logging out
+*/
+
 package minesweeper.gui;
 
 import javax.swing.*;

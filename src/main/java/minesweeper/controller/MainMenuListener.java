@@ -1,4 +1,11 @@
 
+/*
+This class handles user interactions with the main menu of Minesweeper.
+  - Listens for button actions
+  - Loads a saved board from the current user
+  - Handles creation of a new board when a difficulty is selected
+*/
+
 package minesweeper.controller;
 
 import javax.swing.JDialog;
