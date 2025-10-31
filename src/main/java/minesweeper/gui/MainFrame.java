@@ -3,14 +3,17 @@ package minesweeper.gui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 
 import minesweeper.db.InitDatabase;
-import minesweeper.db.UserManagerDB;
 import minesweeper.controller.MainMenuListener;
 import minesweeper.controller.SignInListener;
+import minesweeper.controller.BoardListener;
+import minesweeper.core.Board;
 
 
 public final class MainFrame extends JFrame {
@@ -21,10 +24,14 @@ public final class MainFrame extends JFrame {
     private String currentScreen = null;                                // This is the current panel on the screen
     private final InitDatabase db;                                      // The database that we initialised
     
+    private final SignInListener signInListener;                        // All of the component listeners for all screens
+    private final MainMenuListener mainMenuListener;
+    private final BoardListener boardListener;
+    
     public MainFrame() throws SQLException {
         
         setTitle("Minesweeper");                                        // Set up the Jframe
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);           // Handle close manually
         setSize(1100, 700);
         setLocationRelativeTo(null);                                    // Center the window
 
@@ -34,17 +41,29 @@ public final class MainFrame extends JFrame {
         
         db = new InitDatabase();                                        // Initialise the database
 
-        // Create listeners
-        SignInListener signInListener = new SignInListener(this);
-        MainMenuListener mainMenuListener = new MainMenuListener(this);
+        // Set up the screen listeners
+        signInListener = new SignInListener(this);
+        mainMenuListener = new MainMenuListener(this);
+        boardListener = new BoardListener(this);
         
         // Create screens
         SignInPanel signInPanel = new SignInPanel(db, signInListener); 
         MainMenuPanel mainMenuPanel = new MainMenuPanel(db, mainMenuListener);
+        GamePanel gamePanel = new GamePanel(boardListener);
         
+        boardListener.setGamePanel(gamePanel);                          // Set up reference for BoardListener
+
         // Add the screens
         addScreen("SignIn", signInPanel);
         addScreen("MainMenu", mainMenuPanel);
+        addScreen("Game", gamePanel);
+        
+        addWindowListener(new WindowAdapter() {                         // Add window listener to save game on close
+            @Override
+            public void windowClosing(WindowEvent e) {
+                handleWindowClose();                                    // Handle the window closing ourselves
+            }
+        });
         
         showScreen("SignIn");                                           // Show SignInPanel immediately
         
@@ -71,6 +90,34 @@ public final class MainFrame extends JFrame {
         cardLayout.show(mainPanel, name);                               // Show the selected screen using CardLayout
         screens.get(name).onShow();                                     // notify screen it became visible
         currentScreen = name;                                           // Update the current screen
+    }
+    
+    private void handleWindowClose() {                                  // This method makes us handle the window closing
+        if ("Game".equals(currentScreen)) {                             // If we are on the game screen, save the current game
+            GamePanel gamePanel = (GamePanel) screens.get("Game");
+            if (gamePanel != null && gamePanel.getCurrentBoard() != null) {
+                Board board = gamePanel.getCurrentBoard();              // Get the current board from the game screen
+                
+                // Only save if mines have been generated (first click done) and game is not over
+                if (board.isGenerated() && !boardListener.isGameOver(board)) {
+                    try {
+                        gamePanel.getCurrentUser().saveUser(board);
+                    } catch (SQLException ex) {}
+                } else if (boardListener.isGameOver(board)) {           // If game is over, save an empty board instead
+                    try {
+                        Board emptyBoard = new Board(board.getDifficulty());
+                        gamePanel.getCurrentUser().saveUser(emptyBoard);
+                    } catch (SQLException ex) {}
+                }
+            }
+        }
+        
+        
+        try {                                                           // Close database connection
+            db.close();
+        } catch (SQLException ex) {}
+        
+        System.exit(0);                                                 // Exit the window
     }
     
     public Screen getScreen(String name) { return screens.get(name); }

@@ -6,6 +6,7 @@ import javax.swing.JLabel;
 
 import minesweeper.core.Board;
 import minesweeper.db.UserManagerDB;
+import minesweeper.gui.GamePanel;
 import minesweeper.gui.MainFrame;
 import minesweeper.themes.MainMenuTheme;
 import minesweeper.utils.UIConstants;
@@ -31,8 +32,13 @@ public class MainMenuListener {                                         // This 
             messageLabel.setText("No saved game found. Please start a new game!");
         } else {
             messageLabel.setText(" ");
-            // Start the game here
-            // Switch to the game panel
+            
+            GamePanel gamePanel = (GamePanel) frame.getScreen("Game");  // Get the game panel
+            if (gamePanel != null) {
+                gamePanel.setUser(currentUser);                         // Set up the user, and thier previous game
+                gamePanel.setBoard(savedBoard);                     
+                frame.showScreen("Game");                               // Switch to the game screen
+            }
         }
     }
 
@@ -45,14 +51,16 @@ public class MainMenuListener {                                         // This 
     
     public void handleDifficultySelected(JDialog difficultyDialog, String difficulty) {
         difficultyDialog.dispose();                                     // close the popup
-
-        // Start a new game with the chosen dificulty
-        System.out.println(difficulty.toLowerCase());
         
-        // Board board = new Board(difficulty.toLowerCase());
-        // show the game panel, which then shows the board panel
-    }
+        Board board = new Board(difficulty.toLowerCase());              // Create a new board with the chosen difficulty
 
+        GamePanel gamePanel = (GamePanel) frame.getScreen("Game");      // Get the game panel
+        if (gamePanel != null) {
+            gamePanel.setUser(currentUser);                             // Set up the user with the new board
+            gamePanel.setBoard(board);
+            frame.showScreen("Game");                                   // Switch to the game screen
+        }
+    }
 
     public void handleSignOut() {                                       // When the user clicks the sign out button
         frame.showScreen("SignIn");                                     // Go to the sign in screen
