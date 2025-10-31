@@ -146,12 +146,10 @@ public class Board {
         if (!generated) { generateMines(row, col); }        // Generated mines if its the first click
         
         if (cell.isFlagged()) {                             // Cant reveal if it has been flagged.
-            System.out.println("\nThis cell is flagged! Unflag it first.");
             return;
         }
         
         if (cell.isRevealed()) {                            // Cant reveal if it has already been revealed.
-            System.out.println("\nThis cell has already been revealed.");
             return;
         }
         
